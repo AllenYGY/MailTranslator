@@ -1,5 +1,87 @@
 # MailLingo Privacy Policy / 隐私政策
 
+[简体中文 · 1.1.0](#zh-110) · [English · 1.1.0](#en-110) · [1.0.2 及更早版本 / 1.0.2 and earlier](#legacy)
+
+<a id="zh-110"></a>
+
+## 简体中文 · MailLingo 1.1.0
+
+更新于 2026 年 12 月 15 日。本节适用于 MailLingo 的 Mac App Store 版 1.1.0。更新前的版本适用下方保留的原政策。
+
+### 邮件翻译
+
+默认使用 **Apple 系统翻译**。当你请求翻译时，Mail 扩展使用 macOS 的翻译框架和已下载的语言资源处理邮件正文。如果启用了主题译文，也会处理邮件主题。使用此模式无需 API 密钥，邮件内容不会发往第三方翻译服务。语言资源下载、系统诊断等由 Apple 管理，详见 [Apple 翻译文档](https://developer.apple.com/documentation/translation/translationsession)和 [Apple 隐私政策](https://www.apple.com/legal/privacy/)。
+
+### 可选的第三方服务
+
+你可以自行配置其他翻译服务。服务费用由提供商另行收取。MailLingo 没有开发者运营的翻译或中转服务器。
+
+- 只有你明确授权后，扩展才会向所选服务直接发送待译正文的纯文本。**邮件主题需要单独授权**。只有在显示主题译文和该服务的主题授权都已开启时，主题才会随翻译请求发送。升级时保留的正文授权不包含主题。
+- 文字中可能包含姓名、地址、链接及其他个人信息。扩展不会另行发送其他邮件头、附件文件或完整邮件源文件。服务商的隐私政策决定其如何处理、保留数据及将请求与账号关联。
+- 使用大语言模型服务时，请求还包含目标语言、翻译指令（包括你设置的自定义指令）及分段标记。API 密钥直接用于所选服务的身份验证。获取模型列表不会发送邮件内容。更换服务地址后需要重新授权。本机或局域网地址可能触发 macOS 本地网络访问提示。
+- 使用火山翻译时，扩展会把获准翻译的文字及目标语言直接发往 `translate.volcengineapi.com`，使用你配置的访问密钥对请求签名。
+- 在「翻译服务」中可单独关闭主题授权并保存，也可在「隐私与缓存」中撤销该服务的授权。撤销对之后发起的新任务生效。已发送的请求无法收回，进行中的任务可另行停止。
+
+### 本机存储与升级
+
+主应用和扩展通过 App Group 共享语言、阅读偏好、服务地址、模型、自定义指令及授权记录等设置。API 密钥与火山翻译凭据保存在 macOS 钥匙串中。加载旧配置时，应用会尝试将其中的凭据转入钥匙串，成功后重写配置文件以移除明文凭据。若迁移或重写失败，旧文件仍可能保留这些凭据。
+
+新版磁盘缓存包含译文、相关服务和语言等信息，使用 CryptoKit 的 AES-GCM 加密，密钥保存在本机钥匙串中。默认保留期为 30 天，可改为 7 天、仅当前会话或关闭缓存。应用读取缓存时检查有效期，并按最近使用时间清理超出 500 条或 50 MiB 上限的条目。在「隐私与缓存」中可立即清空新版缓存。仅更改保留设置不会立即删除所有旧条目。
+
+**从 1.0.2 升级时**，旧扩展沙盒内未加密的缓存文件可能仍保留在本机。新版使用单独的缓存目录，不会迁移这些旧文件，新版的清空操作也不涵盖它们。
+
+### 购买、诊断与联系
+
+领取免费 7 天试用、一次性永久解锁、恢复购买及授权验证由 Apple StoreKit 处理。试用从首次主动领取时开始，不自动续费。应用使用 Apple 验证的交易记录判断资格，包括商品标识、原始购买时间和撤销状态。开发者不接收支付卡信息。
+
+应用没有广告、跟踪或分析 SDK，也不会把邮件、配置、密钥或缓存上传到开发者服务器。系统诊断日志可能记录运行状态与错误。隐私问题请通过 [MailLingo 支持页面](https://github.com/AllenYGY/MailTranslator/issues)联系开发者。请勿在公开问题中附上邮件内容、凭据或购买凭证。
+
+<a id="en-110"></a>
+
+## English · MailLingo 1.1.0
+
+Updated December 15, 2026. This section covers version 1.1.0 of MailLingo for the Mac App Store. The earlier policies below continue to apply to earlier versions.
+
+### Translating mail
+
+**Apple Translation** is the default. When you request a translation, the Mail extension uses the macOS translation framework and downloaded language resources to process the message body and, if enabled, the subject. This mode requires no API key and sends no message content to third-party translation services. Apple manages language downloads and system diagnostics. See [Apple’s Translation documentation](https://developer.apple.com/documentation/translation/translationsession) and [Apple’s Privacy Policy](https://www.apple.com/legal/privacy/).
+
+### Optional translation services
+
+You can configure another provider. Its fees are separate from the app purchase. The developer operates no translation or relay server.
+
+- The extension sends plain text from the message body directly to the selected service only after you grant permission. **Subject lines require separate permission.** They are included only when you enable subject translation and allow that service to receive them. Existing body permissions do not cover subject lines when you upgrade.
+- The text may contain names, addresses, links or other personal information. The extension does not separately send other headers, attachment files or the full message source. Each provider sets its own policies for processing, retaining and associating requests with your account.
+- Language model requests also include the target language, translation instructions (including any custom instructions) and segment markers. Your API key authenticates requests directly with the selected service. Fetching the model list sends no message content. Changing the endpoint requires fresh permission. Local and LAN endpoints may trigger a macOS local network prompt.
+- Volcengine Translation receives the approved text and target language directly at `translate.volcengineapi.com`. The extension signs requests using your credentials.
+- You can turn off subject sharing in the service settings and save your changes, or revoke the service’s access in Privacy & Cache. Revocation applies to new tasks. You can stop an ongoing task separately. Requests already sent cannot be recalled.
+
+### On-device storage and upgrades
+
+The app and extension share preferences, endpoints, models, custom instructions and consent records using an App Group. API keys and Volcengine credentials are stored in macOS Keychain. When loading an older configuration, the app attempts to move its credentials into Keychain, then rewrites the configuration to remove plaintext credentials. If migration or rewriting fails, the old file may still contain them.
+
+New disk cache entries contain translations and related information such as the service and language. CryptoKit encrypts them using AES-GCM with a key stored in the local Keychain. The default retention period is 30 days. You can choose 7 days, keep entries in memory for the session or disable caching. The app checks expiration when reading entries and evicts the least recently used files when the cache exceeds 500 entries or 50 MiB. Use Privacy & Cache to clear the new cache immediately. Changing the retention setting alone does not immediately remove all existing files.
+
+**When upgrading from 1.0.2**, unencrypted cache files may remain in the old extension sandbox on your Mac. The new cache uses a separate directory. The app does not migrate the old files, and clearing the new cache does not remove them.
+
+### Purchases, diagnostics and contact
+
+Apple StoreKit handles the free seven-day trial, one-time permanent unlock, purchase restoration and entitlement verification. The trial starts when first claimed and does not renew automatically. The app checks Apple-verified transaction details such as product ID, original purchase date and revocation status. The developer receives no payment card details.
+
+The app includes no advertising, tracking or analytics SDKs. It does not upload mail, settings, credentials or cached translations to developer servers. System diagnostics may record operating status and errors. For privacy questions, visit [MailLingo Support](https://github.com/AllenYGY/MailTranslator/issues). Please keep message content, credentials and receipts out of public issues.
+
+---
+
+<a id="legacy"></a>
+
+## MailLingo 1.0.2 及更早版本 / MailLingo 1.0.2 and earlier
+
+以下为 1.0.2 的原政策及更早版本的历史说明。有关新版的凭据存储、缓存和主题授权，请参阅上方 1.1.0 政策。
+
+The original 1.0.2 policy and earlier notices follow. See the 1.1.0 policy above for updated credential storage, caching and subject permissions.
+
+# MailLingo Privacy Policy / 隐私政策
+
 Effective date / 生效日期：2026-10-28（适用于包含可选 LLM 的新构建 / for the new build with optional LLM support）
 
 ## 简体中文
